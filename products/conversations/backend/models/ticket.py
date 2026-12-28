@@ -68,11 +68,10 @@ class TicketManager(models.Manager):
         if not team:
             raise ValueError("team is required")
 
-        allocation = Ticket.all_objects
-        with transaction.atomic(using=allocation.db):
-            allocation.lock_ticket_number_allocation(team.id)
-            kwargs["ticket_number"] = allocation.highest_used_ticket_number(team.id) + 1
-            return allocation.create(**kwargs)
+        with transaction.atomic(using=self.db):
+            self.lock_ticket_number_allocation(team.id)
+            kwargs["ticket_number"] = self.highest_used_ticket_number(team.id) + 1
+            return self.create(**kwargs)
 
 
 class LiveTicketManager(TicketManager):

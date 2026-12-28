@@ -112,23 +112,16 @@ impl From<&RawEvent> for TimestampKey {
 
 /// Helper function to extract distinct_id from RawEvent
 fn extract_distinct_id(raw_event: &RawEvent) -> String {
-    raw_event
-        .distinct_id
-        .as_ref()
-        .and_then(|v| {
-            // Treat JSON null as None
-            if v.is_null() {
-                None
-            } else {
-                // Try to get as string first, if not possible stringify the JSON
-                Some(
-                    v.as_str()
-                        .map(|s| s.to_string())
-                        .unwrap_or_else(|| v.to_string()),
-                )
-            }
-        })
-        .unwrap_or_else(|| UNKNOWN_STR.to_string())
+    match raw_event.distinct_id.as_ref() {
+        // Treat JSON null as a missing distinct_id
+        Some(v) if !v.is_null() => {
+            // Try to get as string first, if not possible stringify the JSON
+            v.as_str()
+                .map(|s| s.to_string())
+                .unwrap_or_else(|| v.to_string())
+        }
+        _ => UNKNOWN_STR.to_string(),
+    }
 }
 
 #[cfg(test)]

@@ -33,15 +33,12 @@ def update_team_remote_config(
         logger.exception("Team does not exist", team_id=team_id)
         return
 
-    try:
-        remote_config = RemoteConfig.objects.get(team=team)
-    except RemoteConfig.DoesNotExist:
-        remote_config = RemoteConfig(team=team)
+    remote_config = RemoteConfig.objects.filter(team=team).first() or RemoteConfig(team=team)
 
     if old_token:
         remote_config.sync_after_token_change(old_token)
-    else:
-        remote_config.sync(bypass_recordings_quota_cache=bypass_recordings_quota_cache)
+        return
+    remote_config.sync(bypass_recordings_quota_cache)
 
 
 @shared_task(ignore_result=True, queue=CeleryQueue.DEFAULT.value)

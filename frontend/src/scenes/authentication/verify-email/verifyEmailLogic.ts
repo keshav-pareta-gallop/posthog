@@ -61,9 +61,10 @@ const redirectAfterVerification = (
         redirectToLogin(loginMessage)
         return
     }
+    const destination = nextUrl || resolvePostVerifyDefault(values)
     // this url is validated in getRelativeNextPath as either being relative or on the same origin
     // nosemgrep: javascript.browser.security.open-redirect.js-open-redirect
-    location.href = nextUrl || resolvePostVerifyDefault(values)
+    location.href = destination
 }
 
 export interface VerificationResultType {

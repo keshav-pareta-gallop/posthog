@@ -107,10 +107,7 @@ export class DualWriteIngestionOutput implements IngestionOutput {
  * Returns `false` (stay on primary) when teamId is missing or the team is in the denylist.
  */
 export function shouldRouteToSecondaryByTeam(teamId: number | undefined, denylist: ReadonlySet<number>): boolean {
-    if (teamId === undefined) {
-        return false
-    }
-    return !denylist.has(teamId)
+    return teamId !== undefined && !denylist.has(teamId)
 }
 
 /**

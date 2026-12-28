@@ -154,14 +154,7 @@ function parsePayload(raw: unknown, source: string): ParsedPayload {
         if (!trimmed) {
             return EMPTY_PAYLOAD
         }
-        try {
-            return parsePayload(JSON.parse(trimmed), source)
-        } catch (error) {
-            return {
-                payload: {},
-                messages: [`${source}: Unable to parse string payload - ${(error as Error).message}`],
-            }
-        }
+        return parsePayload(JSON.parse(trimmed), source)
     }
 
     if (!isPlainObject(raw)) {

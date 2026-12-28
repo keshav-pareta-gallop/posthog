@@ -1309,7 +1309,7 @@ class CommentViewSet(TeamAndOrgViewSetMixin, ForbidDestroyModel, viewsets.ModelV
                 raise exceptions.ValidationError("Task is already open")
             comment.completed_at = None
             comment.completed_by = None
-            comment.save(update_fields=["completed_at", "completed_by"])
+            comment.save(update_fields=["completed_at"])
             self._log_task_state_change(comment, request, completed=False)
         serializer = CommentSerializer(comment, context=self.get_serializer_context())
         return Response(serializer.data)

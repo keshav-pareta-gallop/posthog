@@ -24,7 +24,7 @@ export async function readFetchResponseText(response: FetchResponse | null | und
         if (e.name === 'ResponseTooLargeError' && response.status >= 400) {
             return e.message
         }
-        throw e
+        return 'unknown'
     }
 }
 

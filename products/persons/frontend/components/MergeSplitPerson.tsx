@@ -35,7 +35,6 @@ export function MergeSplitPerson({ person }: { person: PersonType }): JSX.Elemen
                     <LemonButton
                         type="primary"
                         onClick={execute}
-                        loading={executedLoading}
                         disabledReason={submitDisabledReason}
                     >
                         Split persons

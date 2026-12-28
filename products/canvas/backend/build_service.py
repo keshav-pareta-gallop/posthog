@@ -432,7 +432,7 @@ def _queue_build(version: CanvasSourceVersion) -> CanvasBuild:
         ],
         finished_at=timezone.now(),
     )
-    transaction.on_commit(lambda: _enqueue_build(build))
+    _enqueue_build(build)
     return build
 
 

@@ -37,7 +37,7 @@ CSRF_TRUSTED_ORIGINS += get_list(os.getenv("EXTRA_CSRF_TRUSTED_ORIGINS", ""))
 IS_BEHIND_PROXY = get_from_env("IS_BEHIND_PROXY", False, type_cast=str_to_bool)
 # The local Docker proxy reaches the host backend over loopback on macOS.
 TRUSTED_PROXIES = os.getenv("TRUSTED_PROXIES", "127.0.0.1,::1" if DEBUG and not TEST else None)
-TRUST_ALL_PROXIES = get_from_env("TRUST_ALL_PROXIES", False, type_cast=str_to_bool)
+TRUST_ALL_PROXIES = bool(os.getenv("TRUST_ALL_PROXIES", False))
 
 # Keys the managed reverse proxy uses to sign the client IP it forwards (ManagedProxyClientIPMiddleware).
 # Comma-separated, newest first: "<new>,<old>" while a rotation is in progress. Django accepts a

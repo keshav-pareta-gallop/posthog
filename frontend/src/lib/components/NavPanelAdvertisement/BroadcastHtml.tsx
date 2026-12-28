@@ -1,5 +1,4 @@
 import DOMPurify from 'dompurify'
-import { useMemo } from 'react'
 
 import { cn } from 'lib/utils/css-classes'
 
@@ -10,7 +9,7 @@ const BROADCAST_HTML_SANITIZE_CONFIG = {
 }
 
 export function BroadcastHtml({ html, className }: { html: string; className?: string }): JSX.Element {
-    const sanitized = useMemo(() => DOMPurify.sanitize(html, BROADCAST_HTML_SANITIZE_CONFIG), [html])
+    const sanitized = DOMPurify.sanitize(html, BROADCAST_HTML_SANITIZE_CONFIG)
 
     return (
         <div

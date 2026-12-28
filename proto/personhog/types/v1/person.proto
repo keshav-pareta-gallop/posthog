@@ -23,7 +23,7 @@ message Person {
   // saga's tombstone version when that is higher.
   // Consumers treat the person as gone; the writer projects it as the
   // Postgres tombstone. proto3 default (false) keeps old records live.
-  bool is_deleted = 12;
+  bool is_deleted = 13;
 }
 
 // DistinctIdWithVersion pairs a distinct_id with its version for consistency tracking

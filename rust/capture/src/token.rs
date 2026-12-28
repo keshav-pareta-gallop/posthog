@@ -48,7 +48,7 @@ impl LoggableToken<'_> {
         self.0
             .strip_prefix(PROJECT_TOKEN_PREFIX)
             .is_some_and(|rest| {
-                (43..=44).contains(&rest.len()) && rest.bytes().all(|b| b.is_ascii_alphanumeric())
+                (rest.len() == 43 || rest.len() == 44) && rest.bytes().all(|b| b.is_ascii_alphanumeric())
             })
     }
 

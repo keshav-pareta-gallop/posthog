@@ -271,10 +271,7 @@ function isGlobalIPv4(ip: ipaddr.IPv4): boolean {
         return false // "This network" (0.0.0.0/8)
     }
     if (ip.range() !== 'unicast') {
-        return false // Non-unicast addresses
-    }
-    if (a === 127) {
-        return false // Loopback (127.0.0.0/8)
+        return false // Non-unicast addresses (loopback, private, link-local, reserved, broadcast)
     }
     if (a === 169 && b === 254) {
         return false // Link-local (169.254.0.0/16)

@@ -11,7 +11,7 @@ consumers:
     event:
         enabled: true
         brokers: 'kafka:9092'
-        topic: 'events_plugin_ingestion'
+        topic: 'events_plugin_ingestion_historical'
         security_protocol: 'PLAINTEXT'
         group_id: 'livestream'
     session_recording:

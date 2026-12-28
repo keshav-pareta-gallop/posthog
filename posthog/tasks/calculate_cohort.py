@@ -1150,7 +1150,7 @@ def insert_cohort_from_feature_flag(cohort_id: int, flag_key: str, team_id: int)
     # page sequentially under a 120s request timeout. The service's hard cap is 10_000, but
     # paging at the cap risks a deterministic, retry-immune timeout on large or
     # condition-heavy flags, so page well below it.
-    get_cohort_actors_for_feature_flag(cohort_id, flag_key, team_id, batchsize=2_000)
+    get_cohort_actors_for_feature_flag(cohort_id, flag_key, team_id, batchsize=20_000)
 
 
 STATIC_COHORT_COUNT_REFRESH_DELAY_SECONDS = 10

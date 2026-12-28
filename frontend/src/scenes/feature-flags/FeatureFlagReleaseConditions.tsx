@@ -198,7 +198,7 @@ export function FeatureFlagReleaseConditions({
         )
 
     const renderReleaseConditionGroup = (group: FeatureFlagGroupType, index: number): JSX.Element => {
-        const rolloutValue = group.rollout_percentage ?? 100
+        const rolloutValue = group.rollout_percentage || 100
 
         return (
             <div className="w-full" key={group.sort_key}>

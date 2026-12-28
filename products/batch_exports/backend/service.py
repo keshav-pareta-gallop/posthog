@@ -994,10 +994,10 @@ def delete_batch_export(instance: BatchExport) -> None:
 
     try:
         batch_export_delete_schedule(temporal, str(instance.pk))
-    except BatchExportServiceScheduleNotFound as e:
+    except BatchExportServiceRPCError:
         logger.warning(
             "Schedule not found during delete",
-            schedule_id=e.schedule_id,
+            schedule_id=str(instance.pk),
         )
 
     instance.save()

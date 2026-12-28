@@ -50,6 +50,12 @@ class RecordingApiClient:
         self._recycle_connection_every = recycle_connection_every
         self._block_requests = 0
 
+    @staticmethod
+    def _request_headers(team_id: int, *, close_connection: bool = False) -> dict[str, str]:
+        # Tokens are short-lived and scoped to one team, so each request mints its own.
+        headers = recording_api_auth_headers(team_id, "read")
+        return {**headers, "Connection": "close"} if close_connection else headers
+
     async def fetch_block(
         self, key: str, start_byte: int, end_byte: int, session_id: str, team_id: int, *, decompress: bool = False
     ) -> bytes:
@@ -57,10 +63,9 @@ class RecordingApiClient:
         params: dict[str, str | int] = {"key": key, "start_byte": start_byte, "end_byte": end_byte}
         if decompress:
             params["decompress"] = "true"
-        headers = recording_api_auth_headers(team_id, "read")
         self._block_requests += 1
-        if self._recycle_connection_every and self._block_requests % self._recycle_connection_every == 0:
-            headers = {**headers, "Connection": "close"}
+        recycle = bool(self._recycle_connection_every) and self._block_requests % self._recycle_connection_every == 0
+        headers = self._request_headers(team_id, close_connection=recycle)
 
         try:
             for attempt in range(BUSY_RETRIES + 1):
@@ -108,7 +113,7 @@ class RecordingApiClient:
         url = f"{self.base_url}/api/projects/{team_id}/recordings/{session_id}/blocks"
 
         try:
-            async with self.session.get(url, headers=recording_api_auth_headers(team_id, "read")) as response:
+            async with self.session.get(url, headers=self._request_headers(team_id)) as response:
                 if response.status == 404:
                     return []
                 if response.status == 410:
@@ -139,7 +144,7 @@ class RecordingApiClient:
             async with self.session.post(
                 url,
                 json={"session_ids": session_ids, "deleted_by": deleted_by},
-                headers=recording_api_auth_headers(team_id, "delete"),
+                headers=self._request_headers(team_id),
             ) as response:
                 response.raise_for_status()
                 data = await response.json()

@@ -166,7 +166,7 @@ export function createGroupProducePromises(
                             groupTypeIndex: record.groupTypeIndex,
                             groupKey: record.groupKey,
                         })
-                        throw error
+                        return
                     }
                 })
 

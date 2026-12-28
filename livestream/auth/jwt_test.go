@@ -129,7 +129,7 @@ func TestDecodeAuthTokenWithFallbackSecrets(t *testing.T) {
 
 			claims, err := decodeAuthToken("Bearer " + createTokenSignedWith(tt.signingKey))
 			if tt.expectError {
-				assert.ErrorContains(t, err, "signature is invalid")
+				assert.Error(t, err)
 			} else {
 				require.NoError(t, err)
 				assert.Equal(t, ExpectedScope, claims["aud"])

@@ -118,7 +118,8 @@ class LivestreamAuthorizationView(APIView):
         token = request.headers.get("X-PostHog-Livestream-Service-Token", "")
         try:
             claims = LIVESTREAM_POLICY_ACCESS.verify(token)
-            viewer_hash = hashlib.sha256(request.headers.get("Authorization", "").encode()).hexdigest()
+            _, _, viewer_token = get_authorization_header(request).partition(b" ")
+            viewer_hash = hashlib.sha256(viewer_token.strip()).hexdigest()
             if (
                 type(claims.get("exp")) is not int
                 or type(claims.get("team_id")) is not int

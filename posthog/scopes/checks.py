@@ -73,16 +73,15 @@ LEGACY_SCOPE_FALLBACKS: dict[str, str] = {
 def scopes_covered_by_legacy_fallback(held_scopes: Iterable[str], missing_scopes: Iterable[str]) -> dict[str, str]:
     """The missing scopes that a legacy scope in LEGACY_SCOPE_FALLBACKS covers, each mapped to that
     legacy scope. The legacy scope follows the same rule as `scopes_not_covered`: `:write` covers `:read`."""
-    held = frozenset(held_scopes)
+    held = _with_read_halves(frozenset(held_scopes))
+    held_objects = {held_scope.partition(":")[0] for held_scope in held}
     covered: dict[str, str] = {}
     for scope in missing_scopes:
         scope_object, _, action = scope.partition(":")
         legacy_object = LEGACY_SCOPE_FALLBACKS.get(scope_object)
-        if legacy_object is None:
+        if legacy_object is None or legacy_object not in held_objects:
             continue
-        legacy_scope = f"{legacy_object}:{action}"
-        if not scopes_not_covered(held, [legacy_scope]):
-            covered[scope] = legacy_scope
+        covered[scope] = f"{legacy_object}:{action}"
     return covered
 
 

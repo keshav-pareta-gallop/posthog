@@ -175,7 +175,7 @@ export function createRecordingApiAuthMiddleware(options: RecordingApiAuthOption
     return (req: Request, res: Response, next: NextFunction): void => {
         // No JWT secret configured (local dev): allow. Production refuses to boot in this state, see
         // assertRecordingApiAuthConfigured.
-        if (!jwt) {
+        if (jwt === null) {
             next()
             return
         }

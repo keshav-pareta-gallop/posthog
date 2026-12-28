@@ -485,7 +485,7 @@ def send_accepted_transactional_email_batch(
 ) -> requests.Response:
     return _post_transactional_email_batch(
         f"/api/projects/{team_id}/hog_flows/{hog_flow_id}/transactional_email/send/batch",
-        _mint_transactional_email_jwt(team_id, hog_flow_id=hog_flow_id, kind="code_send_batch"),
+        _mint_transactional_email_jwt(team_id, hog_flow_id=hog_flow_id, kind="code_send"),
         payload,
         timeout,
     )

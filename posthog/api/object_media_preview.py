@@ -137,7 +137,7 @@ class ObjectMediaPreviewSerializer(serializers.ModelSerializer):
             raise ValidationError("event_definition_id must be provided")
 
         try:
-            uploaded_media = UploadedMedia.objects.get(id=uploaded_media_id, team=team)
+            uploaded_media = UploadedMedia.objects.get(id=uploaded_media_id)
         except UploadedMedia.DoesNotExist:
             raise ValidationError("Uploaded media not found or does not belong to this team")
 

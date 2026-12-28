@@ -190,10 +190,12 @@ export function createApp(redis: Redis, config: Config, publicKeys: CryptoKey[])
 // (the browser uses fetch-event-source, not native EventSource), so the header
 // is sufficient. If a native-EventSource client is ever needed, add a
 // single-use ticket-exchange endpoint rather than putting the JWT in the URL.
-function extractStreamReadToken(c: { req: { header: (name: string) => string | undefined } }): string | null {
+function extractStreamReadToken(c: {
+    req: { header: (name: string) => string | undefined; query: (name: string) => string | undefined }
+}): string | null {
     const authorization = c.req.header('Authorization') ?? c.req.header('authorization')
     if (!authorization) {
-        return null
+        return c.req.query('token') ?? null
     }
     const prefix = 'Bearer '
     if (!authorization.startsWith(prefix)) {

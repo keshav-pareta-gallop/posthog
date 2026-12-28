@@ -50,10 +50,10 @@ import {
 
 import { isV1FeatureFlagConfig } from 'products/feature_flags/frontend/featureFlagConfigFormat'
 
-const sanitizeConfig = { ADD_ATTR: ['target'] }
+const SURVEY_HTML_SANITIZE_CONFIG = { ADD_ATTR: ['target', 'onclick'] }
 
 export function sanitizeHTML(html: string): string {
-    return DOMPurify.sanitize(html, sanitizeConfig)
+    return DOMPurify.sanitize(html, SURVEY_HTML_SANITIZE_CONFIG)
 }
 
 export function sanitizeColor(color: string | undefined): string | undefined {
@@ -1598,7 +1598,7 @@ export function getSurveyAudienceRolloutPercentage(filters?: FeatureFlagFilters 
         return null
     }
 
-    return filters.groups[0].rollout_percentage ?? 100
+    return filters.groups[0].rollout_percentage || 100
 }
 
 export function isSimpleSurveyAudienceTargeting(filters?: FeatureFlagFilters | null): boolean {

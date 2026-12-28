@@ -1497,21 +1497,20 @@ def send_wizard_pr_ready_email(run_id: str) -> None:
         return
     tasks_facade.mark_task_pr_ready_email_sent(context.task_id, context.pr_url)
 
-    with ph_scoped_capture() as capture:
-        capture(
-            distinct_id=str(user.distinct_id),
-            event="wizard pr ready email sent",
-            properties={
-                "$update_person_last_seen_at": False,
-                "task_id": str(context.task_id),
-                "run_id": str(context.run_id),
-                "team_id": context.team_id,
-                "origin_product": context.origin_product,
-                "repository": context.repository,
-                "branch_name": context.branch,
-            },
-            groups=groups(team=team),
-        )
+    posthoganalytics.capture(
+        distinct_id=str(user.distinct_id),
+        event="wizard pr ready email sent",
+        properties={
+            "$update_person_last_seen_at": False,
+            "task_id": str(context.task_id),
+            "run_id": str(context.run_id),
+            "team_id": context.team_id,
+            "origin_product": context.origin_product,
+            "repository": context.repository,
+            "branch_name": context.branch,
+        },
+        groups=groups(team=team),
+    )
 
 
 @shared_task(**EMAIL_TASK_KWARGS)

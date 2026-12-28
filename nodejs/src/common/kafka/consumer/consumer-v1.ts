@@ -950,7 +950,7 @@ export const parseEventHeaders = (headers?: MessageHeader[]): EventHeaders => {
                 if (!isNaN(parsed.getTime())) {
                     result.now = parsed
                 }
-            } else if (key === 'historical_migration') {
+            } else if (key === 'historical-migration') {
                 result.historical_migration = value === 'true'
             } else if (key === 'skip_heatmap_processing') {
                 result.skip_heatmap_processing = value === 'true'

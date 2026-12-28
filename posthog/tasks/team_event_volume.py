@@ -80,7 +80,7 @@ def update_team_event_volumes() -> None:
             )
         )
 
-    team_ids = set(Team.objects.values_list("id", flat=True))
+    team_ids = Team.objects.values_list("id", flat=True)
     volumes = [
         TeamEventVolume(team_id=team_id, events_last_year=events, computed_at=computed_at)
         for team_id, events in counts.items()

@@ -505,11 +505,9 @@ def prepare_capture_internal_batch(
         event_uuid: str = ev.get("event_uuid") or ev.get("uuid") or str(uuid4())
         uuids.append(event_uuid)
 
-        raw_ts: Any = ev.get("timestamp", "")
-        if not raw_ts:
-            timestamp_str = _utc_timestamp(datetime.now(UTC))
-        elif isinstance(raw_ts, datetime):
-            timestamp_str = _utc_timestamp(raw_ts)
+        raw_ts: Any = ev.get("timestamp") or datetime.now(UTC)
+        if isinstance(raw_ts, datetime):
+            timestamp_str = raw_ts.isoformat(timespec="microseconds")
         else:
             timestamp_str = str(raw_ts)
 
@@ -626,12 +624,7 @@ def _submit_batch_chunk(
         request_id = str(uuid4())
         while True:
             headers = _build_v1_headers(token, attempt, request_id)
-            submit_payload: dict[str, Any] = {
-                "created_at": payload["created_at"],
-                "capture_internal": payload["capture_internal"],
-                "historical_migration": payload["historical_migration"],
-                "batch": pending_batch,
-            }
+            submit_payload: dict[str, Any] = {**payload, "batch": pending_batch}
 
             CAPTURE_V1_REQUEST_SUBMITTED.labels(event_source=event_source, lane=lane).inc()
             try:

@@ -157,7 +157,7 @@ impl HistoricalConfig {
             return false;
         }
 
-        let days_stale = ChronoDuration::days(self.historical_rerouting_threshold_days);
+        let days_stale = ChronoDuration::hours(self.historical_rerouting_threshold_days);
         let threshold = Utc::now() - days_stale;
         timestamp <= threshold
     }

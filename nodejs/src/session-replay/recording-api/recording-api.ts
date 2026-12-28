@@ -693,7 +693,6 @@ export class RecordingApi {
             this.releaseWhenWritten(res, () => {
                 this.publicBlockBytesInFlight -= writtenBytes
             })
-            admittedBytes = 0
             res.write(result.data)
             res.end()
         } catch (error) {

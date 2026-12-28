@@ -1764,11 +1764,10 @@ class LogsViewSet(TeamAndOrgViewSetMixin, PydanticModelMixin, viewsets.ViewSet):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
         duration_ms = round((monotonic() - query_started_at) * 1000)
         has_more = len(results) > requested_limit
-        results = results[:requested_limit]  # Rm the +1 we used to check for another page
 
         # Generate cursor for next page
         next_cursor = None
-        if has_more and results:
+        if has_more:
             last_result = results[-1]
             last_timestamp = last_result["timestamp"]
             cursor_data = {
@@ -1777,6 +1776,7 @@ class LogsViewSet(TeamAndOrgViewSetMixin, PydanticModelMixin, viewsets.ViewSet):
                 "uuid": last_result["uuid"],
             }
             next_cursor = base64.b64encode(json.dumps(cursor_data).encode("utf-8")).decode("utf-8")
+        results = results[:requested_limit]  # Rm the +1 we used to check for another page
 
         if not live_logs_checkpoint:
             event_properties: dict[str, object] = {

@@ -1892,12 +1892,14 @@ def topological_sort(nodes: list[str], edges: dict[str, list[str]]) -> list[str]
     Returns: A list of nodes in topologically sorted order (no cycles).
     Raises an error if a cycle is detected.
     """
-    # Build in-degree
+    # Build in-degree and the reverse adjacency, so each edge is visited once instead of on every pop
     in_degree = dict.fromkeys(nodes, 0)
+    unlocks: dict[str, list[str]] = {node: [] for node in nodes}
     for node, deps in edges.items():
         for dep in deps:
             if dep in in_degree:
-                in_degree[node] = in_degree[node] + 1
+                in_degree[dep] += 1
+                unlocks[node].append(dep)
 
     # Find all nodes with in_degree 0
     queue = [n for n, d in in_degree.items() if d == 0]
@@ -1906,12 +1908,10 @@ def topological_sort(nodes: list[str], edges: dict[str, list[str]]) -> list[str]
     while queue:
         current = queue.pop(0)
         sorted_list.append(current)
-        # Decrease in-degree of dependent nodes
-        for node, deps in edges.items():
-            if current in deps:
-                in_degree[node] -= 1
-                if in_degree[node] == 0:
-                    queue.append(node)
+        for node in unlocks[current]:
+            in_degree[node] -= 1
+            if in_degree[node] == 0:
+                queue.append(node)
 
     if len(sorted_list) != len(nodes):
         raise serializers.ValidationError("Circular dependency detected in input_deps.")

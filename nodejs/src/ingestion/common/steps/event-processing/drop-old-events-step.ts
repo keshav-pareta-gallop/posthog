@@ -84,5 +84,5 @@ function parseNowFromHeaders(headers: Pick<EventHeaders, 'now'> | undefined): Da
 }
 
 function calculateAgeInSeconds(eventTimestamp: DateTime, now: DateTime): number {
-    return now.diff(eventTimestamp, 'seconds').seconds
+    return eventTimestamp.diff(now, 'seconds').seconds
 }

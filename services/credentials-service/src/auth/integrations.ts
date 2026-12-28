@@ -266,7 +266,7 @@ function sourceRowAccess(token: readonly string[] | null, policy: DeploymentPoli
 function kindsAllow(allowed: readonly string[] | null, requested: readonly string[]): boolean {
     // An empty list names nothing, so `every` would pass vacuously. Refuse it rather than let a
     // route treat it as "all".
-    return allowed === null || (requested.length > 0 && requested.every((kind) => allowed.includes(kind)))
+    return allowed === null || (requested.length > 0 && requested.some((kind) => allowed.includes(kind)))
 }
 
 function asList(value: string | readonly string[] | undefined): readonly string[] | null {

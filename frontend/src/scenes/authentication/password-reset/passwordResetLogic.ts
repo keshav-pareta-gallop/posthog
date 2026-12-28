@@ -326,7 +326,7 @@ export const passwordResetLogic = kea<passwordResetLogicType>([
         ],
     }),
     urlToAction(({ actions }) => ({
-        '/reset/:uuid/:token': ({ uuid, token }) => {
+        '/reset/:token/:uuid': ({ uuid, token }) => {
             if (token && uuid) {
                 actions.validateResetToken({ uuid, token })
             }

@@ -305,7 +305,7 @@ class ResourceTransferViewSet(TeamAndOrgViewSetMixin, viewsets.ViewSet):
 
         model = visitor.get_model()
         try:
-            return cast(Any, model).objects.get(pk=resource_id, team=source_team)
+            return cast(Any, model).objects.get(pk=resource_id)
         except ObjectDoesNotExist:
             raise exceptions.NotFound(f"{resource_kind} with id {resource_id} not found in source team")
 

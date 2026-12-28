@@ -802,7 +802,7 @@ class TestMediaLibraryAPI(APIBaseTest):
 
     def test_complete_upload_for_another_teams_row_returns_404(self) -> None:
         other_team = Team.objects.create(organization=self.organization, name="other team")
-        media = self._create_media(purpose="email", pending=True)
+        media = self._create_media(purpose="email")
         media.team = other_team
         media.save(update_fields=["team"])
 

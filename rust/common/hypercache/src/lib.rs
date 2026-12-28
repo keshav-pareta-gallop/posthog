@@ -194,8 +194,7 @@ impl CacheSource {
     pub fn as_log_str(&self) -> &'static str {
         match self {
             CacheSource::Redis => "redis",
-            CacheSource::S3 => "s3",
-            CacheSource::S3AfterRedisError => "s3",
+            CacheSource::S3 | CacheSource::S3AfterRedisError => "s3",
             CacheSource::Fallback => "fallback",
         }
     }

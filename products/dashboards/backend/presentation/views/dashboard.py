@@ -4114,7 +4114,7 @@ class DashboardsViewSet(
         to_dashboard = move_serializer.validated_data["to_dashboard"]
         tile_id = move_serializer.validated_data["tile"]["id"]
 
-        to_dashboard_obj = get_object_or_404(Dashboard, id=to_dashboard, team__project_id=self.team.project_id)
+        to_dashboard_obj = get_object_or_404(Dashboard, id=to_dashboard)
         self.check_object_permissions(request, to_dashboard_obj)
         request_user = cast(User, request.user)
         user_access_control = UserAccessControl(user=request_user, team=self.team)

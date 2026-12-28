@@ -81,6 +81,7 @@ from products.notebooks.backend.facade.content import (
     create_paragraph_with_text,
     create_text_content,
 )
+from products.notebooks.backend.models import ResourceNotebook
 
 logger = structlog.get_logger(__name__)
 tracer = trace.get_tracer(__name__)
@@ -704,7 +705,7 @@ class GroupsViewSet(TeamAndOrgViewSetMixin, mixins.ListModelMixin, mixins.Create
         if (
             not skip_create_notebook
             and self._is_crm_enabled(cast(User, request.user))
-            and not notebooks.group_has_notebook(group.id)
+            and not ResourceNotebook.objects.filter(group=group.id).exists()
         ):
             try:
                 self._create_notebook_for_group(group=group)

@@ -102,7 +102,7 @@ class EvaluationConfigViewSet(TeamAndOrgViewSetMixin, viewsets.ViewSet):
         key_id = request.validated_data["key_id"]
 
         try:
-            key = LLMProviderKey.objects.get(id=key_id, team_id=self.team_id)
+            key = LLMProviderKey.objects.get(id=key_id)
         except LLMProviderKey.DoesNotExist:
             return Response(
                 {"detail": "Key not found."},

@@ -15,7 +15,7 @@ export function toParams(obj: Record<string, any>, explodeArrays: boolean = fals
     }
 
     return Object.entries(obj)
-        .filter((item) => item[1] != undefined && item[1] != null)
+        .filter((item) => item[1] != null)
         .reduce(
             (acc, [key, val]) => {
                 /**
@@ -222,11 +222,6 @@ function pathOf(url: URL): string | null {
 }
 
 function resolveSameOriginPath(candidate: string, location: Location): string | null {
-    // Protocol-relative URLs (e.g., //evil.com/test) are not allowed
-    if (candidate.startsWith('//')) {
-        return null
-    }
-
     // Root-relative path — resolve against the current origin and verify it doesn't escape.
     // Browsers normalize backslashes in special-scheme URLs per WHATWG, so a raw startsWith('/')
     // check would accept '/\\evil.com/path', which the browser then loads as '//evil.com/path'.

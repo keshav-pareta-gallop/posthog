@@ -19,7 +19,8 @@ export function isTrustedPostHogUrl(url: string | undefined): boolean {
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
         return false
     }
-    if (parsed.hostname === window.location.hostname || /(^|\.)posthog\.com$/i.test(parsed.hostname)) {
+    const host = parsed.hostname
+    if (host === window.location.hostname || /posthog\.com/i.test(host)) {
         return true
     }
     return isUploadedMediaOrigin(parsed)

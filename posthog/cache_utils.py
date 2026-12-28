@@ -36,20 +36,18 @@ class CachedFunction(Generic[P, R]):
         key: CacheKey = (args, frozenset(sorted(kwargs.items())))
 
         def refresh():
+            self._refreshing[key] = current_time
             try:
                 value = self._fn(*args, **kwargs)
                 self._cache[key] = (now(), value)
+            finally:
                 self._refreshing[key] = None
-            except Exception:
-                self._refreshing[key] = None
-                raise
 
         if key not in self._cache:
             refresh()
         elif current_time - self._cache[key][0] > self._cache_time:
             if self._background_refresh:
                 if not self._refreshing.get(key):
-                    self._refreshing[key] = current_time
                     t = threading.Thread(target=refresh)
                     t.start()
             else:

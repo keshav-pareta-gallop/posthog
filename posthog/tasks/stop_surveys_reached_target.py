@@ -58,7 +58,7 @@ def _stop_survey_if_reached_limit(survey: Survey, responses_count: int) -> None:
     if survey.responses_limit is None or survey.end_date is not None:
         return
 
-    if responses_count < survey.responses_limit:
+    if responses_count <= survey.responses_limit:
         return
 
     responses_limit = survey.responses_limit

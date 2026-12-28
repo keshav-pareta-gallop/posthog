@@ -300,7 +300,7 @@ const resolveResultByUuid = (
  */
 const resolveErrorByUuid = (recalculation: RecalculationPayload): ResolveByUuid<MetricErrorState> => {
     const metricErrors = metricErrorEntries(recalculation)
-    const uuidsWithRow = new Set((recalculation.results ?? []).map((r) => r.metric_uuid))
+    const metricUuidsWithRow = (recalculation.results ?? []).map((r) => r.metric_uuid)
     const failedResultMessageByUuid = new Map(
         (recalculation.results ?? [])
             .filter((r) => r.status === 'failed' && r.error_message)
@@ -308,7 +308,7 @@ const resolveErrorByUuid = (recalculation: RecalculationPayload): ResolveByUuid<
     )
     return (uuid) => {
         const entry =
-            metricErrors[uuid]?.error_type === RECALCULATION_WINDOW_TOO_LONG_ERROR_TYPE && uuidsWithRow.has(uuid)
+            metricErrors[uuid]?.error_type === RECALCULATION_WINDOW_TOO_LONG_ERROR_TYPE && metricUuidsWithRow.includes(uuid)
                 ? undefined
                 : metricErrors[uuid]
         const message = entry?.message ?? failedResultMessageByUuid.get(uuid)

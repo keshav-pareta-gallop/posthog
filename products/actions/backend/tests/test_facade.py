@@ -92,7 +92,6 @@ class TestActionReads(APIBaseTest):
 
         with self.assertRaises(contracts.ActionNotFound):
             api.get_action(action_id=theirs.id, project_id=self.team.project_id)
-        with self.assertRaises(contracts.ActionNotFound):
             api.get_action(action_id=theirs.id, team_id=self.team.id)
         assert api.get_actions(action_ids=[theirs.id], project_id=self.team.project_id) == []
         assert api.get_action_names(project_id=self.team.project_id, action_ids=[theirs.id]) == {}

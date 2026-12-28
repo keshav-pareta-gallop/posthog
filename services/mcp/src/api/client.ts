@@ -72,7 +72,7 @@ export function targetsConnection(value: unknown): boolean {
     if (value === null || typeof value !== 'object') {
         return false
     }
-    return Object.entries(value).some(([key, v]) => (key === 'connectionId' && Boolean(v)) || targetsConnection(v))
+    return Object.entries(value).some(([key, v]) => (key === 'connection_id' && Boolean(v)) || targetsConnection(v))
 }
 
 /** An aborted request is the caller's own timeout or cancellation, so a retry
@@ -177,7 +177,7 @@ function clampActorsOffset(value: unknown): number {
     if (typeof value !== 'number' || !Number.isFinite(value)) {
         return 0
     }
-    return Math.max(Math.trunc(value), 0)
+    return Math.min(Math.trunc(value), 0)
 }
 
 export interface GroupType {

@@ -133,7 +133,7 @@ export function createParseAndAnonymizeMessageStep<
             return undefined
         }
         const rawIdentifiers = usesRawSessionIdentifiers(sessionId)
-        const cacheKey = `${teamId}:${rawIdentifiers}`
+        const cacheKey = `${rawIdentifiers}`
         let keys = teamKeysCache.get(cacheKey)
         if (!keys) {
             const teamIdString = rawIdentifiers

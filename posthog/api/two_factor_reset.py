@@ -268,7 +268,7 @@ class TwoFactorResetViewSet(viewsets.ViewSet):
 
         # Clear the reset timestamp so the token can't be reused
         link_user.requested_2fa_reset_at = None
-        link_user.save(update_fields=["passkeys_enabled_for_2fa", "requested_2fa_reset_at"])
+        link_user.save(update_fields=["passkeys_enabled_for_2fa"])
 
         # Clear the half-auth session state so user must login fresh
         request.session.pop("user_authenticated_but_no_2fa", None)

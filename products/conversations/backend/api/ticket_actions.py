@@ -386,7 +386,7 @@ def handle_ticket_get(
     try:
         ticket = Ticket.objects.select_related(
             "assignment", "assignment__user", "assignment__role", "email_config"
-        ).get(id=ticket_id, team_id=team.id)
+        ).get(id=ticket_id)
     except Ticket.DoesNotExist:
         return Response({"error": "Ticket not found"}, status=status.HTTP_404_NOT_FOUND)
 

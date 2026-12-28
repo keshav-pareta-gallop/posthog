@@ -70,7 +70,7 @@ export class RecordingService {
     ) {}
 
     validateS3Key(key: string): boolean {
-        const pattern = `^${this.s3Prefix}/(${ValidRetentionPeriods.join('|')})/\\d+-[0-9a-f]{16}$`
+        const pattern = `^${this.s3Prefix}/(${ValidRetentionPeriods.join('|')})/\\d+-[0-9a-f]{16}`
         return new RegExp(pattern).test(key)
     }
 

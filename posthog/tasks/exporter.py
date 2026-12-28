@@ -236,10 +236,10 @@ def export_asset_direct(
             )
         else:
             image_exporter.export_image(exported_asset, max_height_pixels=max_height_pixels, source=run.source)
-        _finish_export(run)
     except Exception as e:
         _fail_export(run, e)
-        raise
+    else:
+        _finish_export(run)
 
 
 def _stopped_before_render(exported_assets: list[ExportedAsset]) -> dict[int, Exception]:

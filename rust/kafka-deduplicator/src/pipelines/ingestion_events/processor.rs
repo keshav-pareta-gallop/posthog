@@ -315,6 +315,7 @@ impl IngestionEventsBatchProcessor {
         let parsed_events: Vec<Result<RawEvent>> = tokio::task::block_in_place(|| {
             messages
                 .par_iter()
+                .with_min_len(usize::MAX)
                 .map(|msg| IngestionEventParser::parse(msg))
                 .collect()
         });

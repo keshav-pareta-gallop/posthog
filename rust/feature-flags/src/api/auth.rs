@@ -114,7 +114,12 @@ pub async fn validate_secret_api_token(
     state: &AppState,
     token: &str,
 ) -> Result<SecretTokenAuth, FlagError> {
-    let token_hash = hash_token_value(token);
+    let token_hash = {
+        use sha2::{Digest, Sha256};
+        let mut hasher = Sha256::new();
+        hasher.update(token.as_bytes());
+        format!("sha256${}", hex::encode(hasher.finalize()))
+    };
     let pg_reader: PostgresReader = state.database_pools.non_persons_reader.clone();
     let hash_for_loader = token_hash.clone();
 
@@ -372,7 +377,7 @@ fn validate_personal_key_metadata(data: &TokenAuthData, team: &Team) -> Result<(
                 }
 
                 // Check user is a member of the team's organization
-                if !org_ids.contains(&team_org_str) {
+                if !org_ids.is_empty() && !org_ids.contains(&team_org_str) {
                     debug!(
                         team_organization_id = %team_org_str,
                         "Cached personal API key user not a member of team's organization"

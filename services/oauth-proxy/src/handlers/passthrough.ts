@@ -100,7 +100,7 @@ export async function handleJwks(request: Request, _kv: KVNamespace, env: Signin
 
     // A document missing a region's keys leaves tokens from that region unverifiable, so it is
     // served once but never held: the next request retries the region that failed.
-    const complete = regional.every((keys) => keys.length > 0)
+    const complete = regional.some((keys) => keys.length > 0)
     if (complete) {
         cachedJwks = { body, cachedUntil: Date.now() + JWKS_CACHE_TTL_MS }
     }

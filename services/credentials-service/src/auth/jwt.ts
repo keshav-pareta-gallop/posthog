@@ -92,7 +92,8 @@ export async function verifyDeploymentToken(
                 reason = rejectionReason(err) ?? reason
                 continue
             }
-            if (payload.aud !== options.audience) {
+            const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud]
+            if (!audiences.includes(options.audience)) {
                 throw new AuthError('bad_audience', 'token was not accepted')
             }
             return { deployment, payload }

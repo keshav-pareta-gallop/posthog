@@ -369,7 +369,7 @@ impl RateLimitingStage {
                 LimitKind::PerIssue => issue_id
                     .expect("per-issue outcomes always carry an issue id")
                     .to_string(),
-                LimitKind::Project => format!("{team_id}:exceptions:global"),
+                LimitKind::Project => "exceptions:global".to_string(),
             };
 
             app_metrics.push(AppMetric2 {

@@ -150,12 +150,9 @@ def _serialize_team_field(field: str, value: Any) -> Any:
         # Match the logic in decide.py and remote_config.py:
         # - Convert Decimal to string directly (preserves precision like "1.00")
         # - Return None for 100% sampling (no sampling needed)
-        if value is not None:
-            str_value = str(value)
-            if str_value == "1.00":
-                return None
-            return str_value
-        return None
+        if value is None or str(value) == "1.00":
+            return None
+        return str(value)
     return value
 
 

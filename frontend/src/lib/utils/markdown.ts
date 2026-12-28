@@ -39,7 +39,7 @@ function resolveUrl(href: string): string {
         return href
     }
     // Already absolute
-    if (href.startsWith('http://') || href.startsWith('https://')) {
+    if (/^https?:\/\//.test(href)) {
         return href
     }
     // Relative URL - prefix with current origin

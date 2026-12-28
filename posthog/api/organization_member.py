@@ -68,10 +68,8 @@ def organization_members_base_queryset() -> QuerySet:
     customer-analytics account view) so the exclusion and active-user filter
     stay in one place.
     """
-    return (
-        OrganizationMembership.objects.exclude(user__email__endswith=INTERNAL_BOT_EMAIL_SUFFIX)
-        .filter(user__is_active=True, user__type=UserType.HUMAN)
-        .select_related("user")
+    return OrganizationMembership.objects.exclude(user__email__endswith=INTERNAL_BOT_EMAIL_SUFFIX).filter(
+        user__is_active=True, user__type=UserType.HUMAN
     )
 
 

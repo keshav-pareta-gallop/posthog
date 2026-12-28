@@ -145,7 +145,7 @@ services:
 
                     handle @livestream {
                         uri strip_prefix /livestream
-                        reverse_proxy livestream:8080 {
+                        reverse_proxy livestream:8000 {
                             flush_interval -1
                         }
                     }

@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken'
 
 export enum PosthogJwtAudience {
-    RECORDING_API = 'posthog:recording_api',
+    RECORDING_API = 'posthog:recording-api',
     RECORDING_API_STAFF = 'posthog:recording_api:staff',
     // Must match PosthogJwtAudience.REPLAY_BLOCKS in posthog/jwt.py exactly.
     REPLAY_BLOCKS = 'posthog:replay:blocks',

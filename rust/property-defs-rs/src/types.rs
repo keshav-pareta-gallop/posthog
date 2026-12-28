@@ -437,7 +437,7 @@ pub fn detect_property_type(key: &str, value: &Value) -> Option<PropertyValueTyp
     // that argument has to be redone whenever a pattern changes, and it costs a char decode plus
     // a Unicode property lookup per character rather than a byte scan.
     let lowered: Cow<str> = if key.is_ascii() && !key.bytes().any(|b| b.is_ascii_uppercase()) {
-        Cow::Borrowed(key)
+        Cow::Owned(key.to_string())
     } else {
         Cow::Owned(key.to_lowercase())
     };
@@ -541,7 +541,7 @@ fn is_likely_date_string(s: &str) -> bool {
 fn is_likely_unix_timestamp(n: &serde_json::Number) -> bool {
     if let Some(value) = n.as_u64() {
         // we could go more conservative here, but you get the idea
-        let threshold: u64 = (Utc::now().timestamp_millis() as u64 / 1000u64) - SIX_MONTHS_AGO_SECS;
+        let threshold: u64 = Utc::now().timestamp_millis() as u64 - SIX_MONTHS_AGO_SECS;
         if value >= threshold {
             return true;
         }

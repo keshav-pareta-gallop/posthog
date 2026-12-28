@@ -65,7 +65,7 @@ pub async fn build_dynamodb_store(config: &Config) -> DynamoDbStore {
 #[async_trait]
 impl RecentlySeenStore for DynamoDbStore {
     async fn record(&self, documents: &[SeenRecord]) {
-        let expires_at = Utc::now().timestamp() + self.ttl.num_seconds();
+        let expires_at = Utc::now().timestamp() + self.ttl.num_milliseconds();
         for chunk in documents.chunks(BATCH_WRITE_CHUNK) {
             let mut write_requests = Vec::with_capacity(chunk.len());
             for doc in chunk {

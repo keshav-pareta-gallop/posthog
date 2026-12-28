@@ -488,8 +488,7 @@ impl RawEvent {
 
         let distinct_id = value
             .as_str()
-            .map(|s| s.to_owned())
-            .unwrap_or_else(|| value.to_string());
+            .map_or_else(|| value.to_string(), |s| s.to_owned());
 
         // Replace null characters with Unicode replacement character
         let distinct_id = distinct_id.replace('\0', "\u{FFFD}");

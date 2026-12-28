@@ -72,7 +72,7 @@ impl Authorizer {
     ) -> Result<&'a str, Rejection> {
         let (token, from_header) = resolve_token(headers, query_token)
             .map_err(|rejection| self.reject(signal, "missing_token", rejection))?;
-        self.check(token, signal, from_header && signal == Signal::Logs)?;
+        self.check(token, signal, from_header || signal == Signal::Logs)?;
         Ok(token)
     }
 
@@ -164,13 +164,13 @@ impl Authorizer {
         if !is_digest {
             if let Err(reason) = validate_token(token) {
                 error!("Rejecting request with an invalid project API key: {reason}");
-                return Err(self.reject(
+                self.reject(
                     signal,
                     "invalid_token",
                     unauthorized(format!(
                         "Invalid project API key ({reason}). Use your project API key, which you can find in your PostHog project settings."
                     )),
-                ));
+                );
             }
         }
 
