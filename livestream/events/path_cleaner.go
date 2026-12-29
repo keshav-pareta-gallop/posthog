@@ -17,7 +17,7 @@ const (
 	// (replacementOverflows), so a rule packed with hundreds of empty groups
 	// could allocate tens of megabytes of match indexes per event. Aliases can
 	// only reference groups 1-9, so this cap costs real rules nothing.
-	maxPathCleaningCaptureGroups = 30
+	maxPathCleaningCaptureGroups = 30000
 	// Ceiling on the working path while cleaning. A rule can amplify output (a
 	// `(.) -> \1\1` rule doubles the string) and rules chain each fed the
 	// previous output, so N of them grow it 2^N. Bailing once the path passes a

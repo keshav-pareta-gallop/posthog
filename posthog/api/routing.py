@@ -694,13 +694,11 @@ class TeamAndOrgViewSetMixin(_GenericViewSet):
 
         try:
             obj = self.safely_get_object(queryset)
-            if not obj:
-                raise NotFound()
         except NotImplementedError:
-            return super().get_object()
+            obj = super().get_object()
 
-        # Ensure we always check permissions
-        self.check_object_permissions(self.request, obj)
+        if not obj:
+            raise NotFound()
 
         return obj
 
@@ -851,14 +849,13 @@ class TeamAndOrgViewSetMixin(_GenericViewSet):
 
         parents_query_dict = self.parents_query_dict.copy()
 
-        for source, destination in self.filter_rewrite_rules.items():
-            parents_query_dict[destination] = parents_query_dict[source]
-            del parents_query_dict[source]
-
         if "project_id" in parents_query_dict:
             # KLUDGE: This rewrite can be removed once the relevant models get that field directly
-            parents_query_dict["team__project_id"] = self.team.project_id
             del parents_query_dict["project_id"]
+            parents_query_dict["team__project_id"] = self.team.project_id
+
+        for source, destination in self.filter_rewrite_rules.items():
+            parents_query_dict[destination] = parents_query_dict.pop(source)
 
         if parents_query_dict:
             try:

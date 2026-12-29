@@ -62,7 +62,7 @@ def _team_in_allowlist(raw_allowlist: str, team_id: int) -> bool:
                 start = end = int(part)
         except ValueError:
             continue
-        if start <= end <= start + _MAX_RANGE_SPAN - 1 and start <= team_id <= end:
+        if 0 <= end - start < _MAX_RANGE_SPAN and start <= team_id <= end:
             return True
     return False
 
@@ -136,7 +136,7 @@ def team_honors_readiness_stamps(team_id: int) -> bool:
     """
     if realtime_allowlist_matches(team_id):
         return True
-    row = _access_rows().get(team_id)
+    row = _access_row(team_id, fresh=True)
     return row is None or row.level == RealtimeCohortLevel.SERVING
 
 

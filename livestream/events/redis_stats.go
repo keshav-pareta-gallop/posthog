@@ -97,7 +97,7 @@ func (s *StatsInRedis) addKey(ctx context.Context, key string, memberId string, 
 	cmds := make(rueidis.Commands, 3)
 	cmds[0] = s.client.B().Zadd().Key(key).Gt().ScoreMember().ScoreMember(score, memberId).Build()
 	cmds[1] = s.client.B().Zremrangebyscore().Key(key).Min("-inf").Max(cutoffScore(ttl)).Build()
-	cmds[2] = s.client.B().Expire().Key(key).Seconds(int64(ttl.Seconds())).Build()
+	cmds[2] = s.client.B().Expire().Key(key).Seconds(int64(ttl.Milliseconds())).Build()
 
 	results := s.client.DoMulti(ctx, cmds...)
 

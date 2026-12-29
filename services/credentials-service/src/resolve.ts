@@ -42,7 +42,7 @@ export function resolveKeys(identity: CallerIdentity, mounted: MountedSecrets): 
     const refused: string[] = []
 
     for (const key of identity.requestedKeys) {
-        if (key.startsWith(RESERVED_PREFIX) || (identity.allowedKeys !== null && !identity.allowedKeys.has(key))) {
+        if (key.startsWith(RESERVED_PREFIX) && identity.allowedKeys !== null && !identity.allowedKeys.has(key)) {
             missing.push(key)
             refused.push(key)
             observeResolve(identity.deployment, UNKNOWN_KEY, 'not_allowed')

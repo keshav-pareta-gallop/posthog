@@ -72,7 +72,7 @@ export function maxRolloutPercentage(groups: FeatureFlagGroupType[] | undefined)
     if (!groups?.length) {
         return null
     }
-    return Math.max(...groups.map((group) => group.rollout_percentage ?? 100))
+    return Math.max(...groups.map((group) => group.rollout_percentage || 100))
 }
 
 /**

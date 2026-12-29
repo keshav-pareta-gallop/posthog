@@ -56,6 +56,10 @@ export interface cliLiveLogicActions {
 
 export type cliLiveLogicType = MakeLogicType<cliLiveLogicValues, cliLiveLogicActions>
 
+interface CliLiveProjectsResponse {
+    results: { id: number; name: string }[]
+}
+
 export const cliLiveLogic = kea<cliLiveLogicType>([
     path(['scenes', 'authentication', 'cli', 'cliLiveLogic']),
     actions({
@@ -96,7 +100,7 @@ export const cliLiveLogic = kea<cliLiveLogicType>([
             {
                 loadProjects: async () => {
                     // nosemgrep: prefer-codegen-api -- Legacy raw API call with a hand-written URL and an unchecked response type. No generated function covers this endpoint yet. Find out why the generated client skips it (no schema, no product tag, or excluded from the spec) and fix that first.
-                    const response = await api.get('api/projects/')
+                    const response = await api.get<CliLiveProjectsResponse>('api/projects/')
                     return response.results || []
                 },
             },

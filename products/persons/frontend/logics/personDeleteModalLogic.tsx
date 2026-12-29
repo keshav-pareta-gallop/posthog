@@ -116,14 +116,9 @@ export const personDeleteModalLogic = kea<personDeleteModalLogicType>([
             null as PersonType | null,
             {
                 deletePerson: async ({ person, deleteEvents, deleteRecordings }) => {
-                    const params: Record<string, boolean> = {}
-
-                    if (deleteEvents) {
-                        params.delete_events = true
-                    }
-
-                    if (deleteRecordings) {
-                        params.delete_recordings = true
+                    const params: Record<string, boolean> = {
+                        ...(deleteEvents ? { deleteEvents: true } : {}),
+                        ...(deleteRecordings ? { deleteRecordings: true } : {}),
                     }
 
                     // nosemgrep: prefer-codegen-api -- The schema excludes person destroy, so no generated function covers it. Destroy deletes synchronously, unlike the queued bulk_delete, and shares its URL with retrieve.

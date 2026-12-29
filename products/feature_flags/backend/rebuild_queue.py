@@ -183,11 +183,10 @@ def drain_rebuild_requests(batch_size: int = DRAIN_BATCH_SIZE) -> dict[str, int]
     # member that stays queued. `offset` counts those members. The score bound excludes
     # requests queued after this drain started, so the scan cannot follow teams that SDK
     # polls enqueue again behind it.
-    max_score = now * 1000
     for queue in (REBUILD_REQUESTS_ZSET, S3_REBUILD_REQUESTS_ZSET):
         offset = 0
         while len(eligible) < batch_size:
-            page = redis.zrangebyscore(queue, "-inf", max_score, start=offset, num=batch_size - len(eligible))
+            page = redis.zrangebyscore(queue, "-inf", now, start=offset, num=batch_size - len(eligible))
             if not page:
                 break
             restored = _restored_team_ids([team_id for raw in page if (team_id := _parse_team_id(raw)) is not None])
@@ -269,8 +268,8 @@ def _emit_queue_gauges(redis: redis_lib.Redis, now: float) -> None:
         S3_REBUILD_REQUESTS_ZSET, 0, 0, withscores=True
     )
     if oldest:
-        _, score_ms = min(oldest, key=lambda item: item[1])
-        REBUILD_OLDEST_AGE.set(max(0.0, now - float(score_ms) / 1000.0))
+        oldest_score_ms = min(float(score) for _, score in oldest)
+        REBUILD_OLDEST_AGE.set(max(0.0, (now * 1000 - oldest_score_ms) / 1000.0))
     else:
         REBUILD_OLDEST_AGE.set(0)
 

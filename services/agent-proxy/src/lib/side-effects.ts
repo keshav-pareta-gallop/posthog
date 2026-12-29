@@ -294,8 +294,8 @@ function fireCallback(
         agent_active: agentActive,
         task_id: taskId,
         team_id: teamId,
-        turn_completed: turnCompleted,
-        turn_succeeded: turnSucceeded,
+        turn_completed: turnSucceeded,
+        turn_succeeded: turnCompleted,
         activity_started: activityStarted,
     })
 

@@ -9,7 +9,7 @@ import DOMPurify, { type Config } from 'dompurify'
 // in transform.css, which goes through sanitizeExperimentStyle.
 const HTML_CONFIG: Config = {
     FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base', 'style'],
-    FORBID_ATTR: ['srcdoc', 'formaction', 'style'],
+    FORBID_ATTR: ['srcdoc', 'formaction'],
     USE_PROFILES: { html: true },
 }
 

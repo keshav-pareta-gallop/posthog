@@ -82,7 +82,7 @@ jobs:
                   project: c1f2m5s6zd
                   file: ./services/mcp/Dockerfile
                   buildx-fallback: false
-                  push: ${{ github.ref == 'refs/heads/master' && vars.CD_DEPLOY_ENABLED == 'true' }}
+                  push: ${{ vars.CD_DEPLOY_ENABLED == 'true' }}
                   tags: ${{ steps.docker-meta.outputs.tags }}
                   labels: ${{ steps.docker-meta.outputs.labels }}
                   annotations: ${{ steps.docker-meta.outputs.annotations }}

@@ -138,7 +138,7 @@ func convertToResponseGeoEvent(event PostHogEvent) *ResponseGeoEvent {
 // Person and group properties ride along on events under these keys, so a
 // restricted person or group property has to be removed from inside them as well.
 var (
-	personPropertyContainers = []string{"$set", "$set_once"}
+	personPropertyContainers = []string{"$set"}
 	groupPropertyContainer   = "$group_set"
 	groupTypeProperty        = "$group_type"
 )

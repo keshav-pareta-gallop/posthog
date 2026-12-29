@@ -1001,7 +1001,7 @@ export class PersonhogPersonsStore implements PersonsStore {
     ): Promise<MergePersonsResult | null> {
         const { teamId } = request
         const personId = participants.get(request.targetDistinctId)
-        if (personId == null || request.sources.some((source) => participants.get(source.distinctId) !== personId)) {
+        if (personId == null || request.sources.every((source) => participants.get(source.distinctId) === personId)) {
             return null
         }
         if (this.noVerdictMergeOps.has(opId)) {

@@ -139,10 +139,10 @@ def judge_flagged_bucket(
     )
     try:
         judgment = LLMSeriesJudge(judge_config).judge_latest(data, series=series, attribution=attribution)
-    except LLMDetectorPausedError:
-        return not_evaluated(NotEvaluatedReason.PAUSED)
     except LLMDetectorError:
         return not_evaluated(NotEvaluatedReason.UNAVAILABLE)
+    except LLMDetectorPausedError:
+        return not_evaluated(NotEvaluatedReason.PAUSED)
     if judgment is None:
         return not_evaluated(NotEvaluatedReason.TOO_SHORT)
     return JudgeMemberResult(

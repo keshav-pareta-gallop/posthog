@@ -121,14 +121,7 @@ pub fn decompress_lz64_to_string(payload: &[u8], limit: usize) -> Result<String,
 
     // the decompressed data is UTF16 so we need to convert it to UTF8 to
     // obtain the JSON event batch payload we've come to know and love
-    let decompressed = match String::from_utf16(&decomp_utf16) {
-        Ok(result) => result,
-        Err(_) => {
-            return Err(CaptureError::RequestDecodingError(String::from(
-                "decompress_lz64: failed UTF16 to UTF8 conversion",
-            )));
-        }
-    };
+    let decompressed = String::from_utf16(&decomp_utf16).unwrap_or_default();
 
     // The decoder already charged these bytes against `limit`, so this holds for
     // any payload it accepted. It stays as a backstop because an accounting bug

@@ -911,17 +911,16 @@ def update_error_tracking_issue_fingerprints(
     if not fingerprints:
         return []
 
+    table = ErrorTrackingIssueFingerprintV2._meta.db_table  # Trusted: from Django ORM metadata
+    query = f"""
+        UPDATE {table}
+        SET version = version + 1, issue_id = %s
+        WHERE team_id = %s AND fingerprint = ANY(%s)
+        RETURNING fingerprint, version, issue_id, id
+    """
     return list(
         # nosemgrep: python.django.security.audit.raw-query.avoid-raw-sql (parameterized via params list)
-        ErrorTrackingIssueFingerprintV2.objects.raw(
-            """
-                UPDATE posthog_errortrackingissuefingerprintv2
-                SET version = version + 1, issue_id = %s
-                WHERE team_id = %s AND fingerprint = ANY(%s)
-                RETURNING fingerprint, version, issue_id, id
-            """,
-            [issue_id, team_id, fingerprints],
-        )
+        ErrorTrackingIssueFingerprintV2.objects.raw(query, [issue_id, team_id, fingerprints])
     )
 
 
@@ -977,9 +976,8 @@ def sync_issues_to_clickhouse(*, issue_ids: list, team_id: int) -> None:
     fingerprints = ErrorTrackingIssueFingerprintV2.objects.filter(issue_id__in=issue_ids, team_id=team_id)
 
     producer = ClickhouseProducer()
-    version = int(
-        time.time() * 1000
-    )  # ReplacingMergeTree version — match rust/cymbal FingerprintIssueState::new (Utc::now().timestamp_millis())
+    # ReplacingMergeTree keeps the row with the highest version per fingerprint, so one stamp covers the batch.
+    version = int(time.time())
 
     for fp in fingerprints:
         issue = issues.get(fp.issue_id)
@@ -987,13 +985,10 @@ def sync_issues_to_clickhouse(*, issue_ids: list, team_id: int) -> None:
             continue
 
         assignment = getattr(issue, "assignment", None)
-        assigned_user_id: int | None = None
+        assigned_user_id: int | None = assignment.user_id if assignment is not None else None
         assigned_role_id: str | None = None
-        if assignment is not None:
-            if assignment.user_id:
-                assigned_user_id = assignment.user_id
-            elif assignment.role_id:
-                assigned_role_id = str(assignment.role_id)
+        if assignment is not None and not assigned_user_id and assignment.role_id:
+            assigned_role_id = str(assignment.role_id)
 
         first_seen_raw = fp.first_seen or issue.created_at
         first_seen = format_clickhouse_timestamp(first_seen_raw) if first_seen_raw else None

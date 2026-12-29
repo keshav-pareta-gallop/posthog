@@ -1713,7 +1713,7 @@ def cohort_changed_flags_cache(sender, instance: "Cohort", **kwargs):
         return
 
     update_fields = kwargs.get("update_fields")
-    if update_fields is not None and frozenset(update_fields) <= _COHORT_RECALCULATION_FIELDS:
+    if update_fields is not None and _COHORT_RECALCULATION_FIELDS.issuperset(update_fields):
         return
 
     team_id = instance.team_id

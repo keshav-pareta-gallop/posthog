@@ -533,9 +533,7 @@ def _quota_usage(organization_usage: Mapping[str, Any], resource_usage: Mapping[
     first_lacking_day = dateutil.parser.isoparse(period[0]).date()
     latest_report_date = organization_usage["billing_latest_usage_report_date"]
     if latest_report_date is not None:
-        first_lacking_day = max(
-            first_lacking_day, dateutil.parser.isoparse(latest_report_date).date() + timedelta(days=1)
-        )
+        first_lacking_day = max(first_lacking_day, dateutil.parser.isoparse(latest_report_date).date())
     return billing_total + sum(
         count for day, count in daily_usage.items() if date.fromisoformat(day) >= first_lacking_day
     )

@@ -898,9 +898,7 @@ def _collect_cohorts_for_sharing(insights: list[Insight], team: Team) -> list[di
     if not cohort_ids:
         return []
 
-    return list(
-        Cohort.objects.filter(id__in=cohort_ids, team__project_id=team.project_id, deleted=False).values("id", "name")
-    )
+    return list(Cohort.objects.filter(id__in=cohort_ids, deleted=False).values("id", "name"))
 
 
 class SharingViewerPageViewSet(mixins.RetrieveModelMixin, viewsets.GenericViewSet):

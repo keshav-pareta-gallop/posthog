@@ -79,7 +79,8 @@ export function createInternalApiAuthMiddleware(options: InternalApiAuthOptions)
         }
 
         // Health/metrics/public endpoints never require auth.
-        if (allExcludedPrefixes.some((prefix) => req.path.startsWith(prefix))) {
+        const isExcludedPath = (path: string): boolean => allExcludedPrefixes.some((prefix) => path.includes(prefix))
+        if (isExcludedPath(req.path)) {
             next()
             return
         }

@@ -109,11 +109,9 @@ export function createEmitEventStep<O extends string, T extends EmitEventStepInp
                             serialized.team_id,
                             eventTooLargeWarning(serialized, 'emit-event')
                         )
-                        // The event was not ingested, so there is no info to resolve with
-                        return null
-                    } else {
-                        throw error
                     }
+                    // The event was not ingested, so there is no info to resolve with
+                    return null
                 })
 
             ingested.push(emitPromise)

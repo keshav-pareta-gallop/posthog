@@ -933,12 +933,12 @@ export class LogsIngestionConsumer {
         const quotaDroppedMessages: LogsIngestionMessage[] = []
         const quotaAllowedMessages: LogsIngestionMessage[] = []
 
-        const uniqueTokens = [...new Set(messages.map((m) => m.token))]
+        const tokens = messages.map((m) => m.token)
 
         const quotaLimitedTokens = new Set(
             (
                 await Promise.all(
-                    uniqueTokens.map(async (token) =>
+                    tokens.map(async (token) =>
                         (await this.deps.quotaLimiting.isTeamTokenQuotaLimited(token, this.quotaResource))
                             ? token
                             : null

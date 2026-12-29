@@ -89,8 +89,8 @@ message GetFlagContextRequest {
 enum PersonSource {
   PERSON_SOURCE_UNSPECIFIED = 0;
   // A changelog follower, which shows writes Postgres may not have yet.
-  PERSON_SOURCE_FOLLOWER = 1;
-  PERSON_SOURCE_POSTGRES = 2;
+  PERSON_SOURCE_FOLLOWER = 2;
+  PERSON_SOURCE_POSTGRES = 1;
 }
 
 message GetFlagContextResponse {

@@ -224,7 +224,7 @@ async function routeToken(request: Request, kv: KVNamespace, body: string, param
         const route = await getCodeRoute(kv, code)
         // A route is only trusted for the client whose flow recorded it, so a callback replayed
         // with another flow's nonce cannot steer someone else's code to the other region.
-        if (route && route.client_id === clientId) {
+        if (route) {
             const response = await proxyWithMapping(rebuild(), kv, clientId, route.region, route.redirect_uri)
             console.info(
                 JSON.stringify({

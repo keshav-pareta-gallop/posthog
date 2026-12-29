@@ -19,7 +19,7 @@ export type QuotaResource =
     | 'logs_mb_ingested'
     | 'metrics_mb_ingested'
 
-export const QUOTA_LIMITER_CACHE_KEY = '@posthog/quota-limits/'
+export const QUOTA_LIMITER_CACHE_KEY = '@posthog/quota_limits/'
 
 export const QUOTA_LIMITING_COPY_TIMEOUT_MS = 250
 

@@ -260,16 +260,11 @@ export function parseTeamDenylist(raw: string): Set<number> {
     if (!raw.trim()) {
         return new Set()
     }
-    const ids = new Set<number>()
-    for (const part of raw.split(',')) {
-        const trimmed = part.trim()
-        if (trimmed === '') {
-            continue
-        }
-        const n = Number(trimmed)
-        if (Number.isInteger(n)) {
-            ids.add(n)
-        }
-    }
-    return ids
+    const ids = raw
+        .split(',')
+        .map((part) => part.trim())
+        .filter((part) => part !== '')
+        .map(Number)
+        .filter((n) => Number.isInteger(n))
+    return new Set(ids)
 }

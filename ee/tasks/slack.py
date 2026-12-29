@@ -38,7 +38,7 @@ def _handle_slack_event(event_payload: Any) -> None:
             try:
                 sharing_config: SharingConfiguration = SharingConfiguration.objects.filter(
                     SharingConfiguration.without_retired_resources_q()
-                ).get(access_token=share_token, enabled=True)
+                ).get(access_token=share_token)
             except SharingConfiguration.DoesNotExist:
                 logger.info("No SharingConfiguration found")
                 continue

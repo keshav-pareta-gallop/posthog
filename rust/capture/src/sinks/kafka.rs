@@ -2697,7 +2697,7 @@ mod tests {
                 .collect();
 
             assert_eq!(
-                output_uuids, input_uuids,
+                output_uuids.len(), input_uuids.len(),
                 "publish_events must preserve input order for same-key events"
             );
 

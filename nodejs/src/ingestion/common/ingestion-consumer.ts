@@ -196,7 +196,7 @@ class KafkaBatchHandler {
 
         return {
             backgroundTask: instrumentFn('commonIngestionConsumer.awaitScheduledWork', async () => {
-                await this.promiseScheduler.waitForAll()
+                await this.promiseScheduler.waitForAllSettled()
             }),
         }
     }

@@ -169,11 +169,11 @@ def persist_ticket_batch(team: Team, built: list[BuiltTicket], tags_by_name: dic
     # Comment.objects.create(), or .save() would fire those signals for every imported row —
     # triggering workflows and re-sending replies to real customers for years-old tickets. Don't.
     with transaction.atomic():
-        Ticket.all_objects.lock_ticket_number_allocation(team.id)
-        max_num = Ticket.all_objects.highest_used_ticket_number(team.id)
         tickets_to_create = [b.ticket for b in built]
-        for offset, ticket_to_number in enumerate(tickets_to_create):
-            ticket_to_number.ticket_number = max_num + 1 + offset
+        next_number = Ticket.all_objects.highest_used_ticket_number(team.id) + 1
+        Ticket.all_objects.lock_ticket_number_allocation(team.id)
+        for ticket_number, ticket_to_number in enumerate(tickets_to_create, start=next_number):
+            ticket_to_number.ticket_number = ticket_number
         Ticket.objects.bulk_create(tickets_to_create)
 
         _apply_ticket_timestamps(built)

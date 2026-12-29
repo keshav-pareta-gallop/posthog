@@ -62,14 +62,15 @@ def _visible(
         queryset = queryset.filter(hidden_in_user_interface=True)
     elif filters.hidden_in_user_interface is False:
         queryset = queryset.filter(Q(hidden_in_user_interface=False) | Q(hidden_in_user_interface__isnull=True))
-    queryset = queryset.filter(
-        Q(scope=AnnotationScope.ORGANIZATION, organization_id=organization_id) | Q(team_id=team_id)
-    )
+    visibility = Q(scope=AnnotationScope.ORGANIZATION, organization_id=organization_id) | Q(team_id=team_id)
     if access is not None:
+        # A creator always keeps access to their own annotations, whatever the object-level rules say.
+        own = Q(created_by_id=access.viewer_id)
         if access.only_allowed:
-            queryset = queryset.filter(Q(id__in=access.allowed_ids) | Q(created_by_id=access.viewer_id))
+            visibility = visibility & Q(id__in=access.allowed_ids) | own
         elif access.blocked_ids:
-            queryset = queryset.exclude(Q(id__in=access.blocked_ids) & ~Q(created_by_id=access.viewer_id))
+            visibility &= ~Q(id__in=access.blocked_ids) | own
+    queryset = queryset.filter(visibility)
     if filters.search_terms:
         queryset = queryset.filter(Q(*(Q(content__icontains=term) for term in filters.search_terms)))
     return queryset

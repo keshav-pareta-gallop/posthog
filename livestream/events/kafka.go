@@ -399,14 +399,12 @@ func parse(geolocator geo.GeoLocator, classifier *bot.Classifier, kafkaMessage [
 	phEvent.Uuid = wrapperMessage.Uuid
 	phEvent.DistinctId = string(wrapperMessage.DistinctId)
 
-	if wrapperMessage.Token != "" {
+	if tokenValue, ok := phEvent.Properties["token"].(string); ok && tokenValue != "" {
+		phEvent.Token = tokenValue
+	} else if wrapperMessage.Token != "" {
 		phEvent.Token = wrapperMessage.Token
 	} else if phEvent.Token == "" {
-		if tokenValue, ok := phEvent.Properties["token"].(string); ok {
-			phEvent.Token = tokenValue
-		} else {
-			log.Printf("No valid token found in event with UUID: %s", wrapperMessage.Uuid)
-		}
+		log.Printf("No valid token found in event with UUID: %s", wrapperMessage.Uuid)
 	}
 
 	var ipStr = ""

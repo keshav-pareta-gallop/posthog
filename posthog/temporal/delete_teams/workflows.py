@@ -110,6 +110,7 @@ class DeleteTeamsDataWorkflow(PostHogWorkflow):
         except temporalio.exceptions.ActivityError:
             temporalio.workflow.logger.warning(
                 "queue_recording_deletions_activity failed; continuing team deletion without it",
+                extra={"team_ids": inputs.team_ids},
                 exc_info=True,
             )
 
@@ -166,6 +167,7 @@ class DeleteTeamsDataWorkflow(PostHogWorkflow):
         except temporalio.exceptions.ActivityError:
             temporalio.workflow.logger.warning(
                 "delete_data_modeling_schedules_activity failed; continuing team deletion without it",
+                team_ids=inputs.team_ids,
                 exc_info=True,
             )
         # Legacy loops are gone: new executions skip this, histories that already scheduled it replay it.

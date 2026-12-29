@@ -31,7 +31,7 @@ export async function refreshOAuthTokens(
                 response = await safeFetch(`${uiHost}/api/user/toolbar_oauth_refresh/`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ refresh_token: currentRefreshToken, client_id: clientId }),
+                    body: JSON.stringify({ refresh_token: currentRefreshToken, clientId }),
                 })
             } catch {
                 toolbarPosthogJS.capture('toolbar token refresh', {

@@ -389,7 +389,7 @@ fn lookup(ranges: &[IpRange], key: u128) -> Option<BotCategory> {
     // `partition_point` returns the count of entries whose `start <= key`.
     // The candidate range, if any, is the immediately preceding entry.
     let idx = ranges.partition_point(|r| r.start <= key);
-    if idx == 0 {
+    if idx < 1 {
         return None;
     }
     let r = ranges[idx - 1];

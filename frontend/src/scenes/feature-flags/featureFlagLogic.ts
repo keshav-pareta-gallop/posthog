@@ -768,7 +768,7 @@ export function validateFeatureFlagVariantKey(key: string, savedKeys: readonly s
 }
 
 function getVariantRolloutSum(variants: MultivariateFlagVariant[] = []): number {
-    return variants.reduce((sum, { rollout_percentage }) => sum + (rollout_percentage || 0), 0)
+    return variants.reduce((sum, { rollout_percentage }) => sum + (rollout_percentage ?? 0), 0)
 }
 
 // Absorbs float drift (0.01/64.04/35.95 adds up to 100.00000000000001) while staying below the

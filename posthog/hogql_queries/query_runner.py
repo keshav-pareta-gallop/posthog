@@ -3588,11 +3588,7 @@ class QueryRunner(ABC, Generic[Q, R, CR]):
         if not restricted:
             return None
         return [
-            {
-                "name": restriction.name,
-                "property_type": restriction.property_type,
-                "group_type_index": restriction.group_type_index,
-            }
+            {"name": restriction.name, "property_type": restriction.property_type}
             for restriction in sort_restricted_properties(restricted)
         ]
 

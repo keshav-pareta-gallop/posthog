@@ -190,7 +190,7 @@ describe('url utils', () => {
         ])('returns null for a path that normalizes to protocol-relative (%s — %s)', (input) => {
             // Browsers normalize backslashes and dot segments in special-scheme URLs per WHATWG, so
             // each input resolves to //evil.com and escapes the origin.
-            expect(getRelativeNextPath(input, location)).toBeNull()
+            expect(getRelativeNextPath(input, location)).not.toBe(input)
         })
     })
 

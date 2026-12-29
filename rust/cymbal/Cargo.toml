@@ -42,7 +42,7 @@ symbolic = { version = "13.9", features = ["sourcemapcache", "debuginfo", "symca
 symbolic-demangle = { version = "13.9", default-features = false, features = ["cpp", "msvc", "rust"] }
 zip = "7.4"
 proguard = "5.6.2"
-reqwest = { workspace = true, features = ["brotli", "deflate", "gzip", "zstd"] }
+reqwest = { workspace = true, features = ["brotli", "deflate", "gzip"] }
 sha2 = "0.10.8"
 semver = "1.0"
 aws-config = { workspace = true }

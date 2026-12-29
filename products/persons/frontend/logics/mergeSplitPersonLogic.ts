@@ -113,12 +113,12 @@ export const mergeSplitPersonLogic = kea<mergeSplitPersonLogicType>([
             false,
             {
                 execute: async () => {
-                    const payload =
-                        values.splitMode === 'partial'
-                            ? { distinct_ids_to_split: values.distinctIdsToSplit }
-                            : values.selectedPersonToAssignSplit
-                              ? { main_distinct_id: values.selectedPersonToAssignSplit }
-                              : {}
+                    const isFullSplit = values.splitMode !== 'partial'
+                    const payload = isFullSplit
+                        ? { distinct_ids_to_split: values.distinctIdsToSplit }
+                        : values.selectedPersonToAssignSplit
+                          ? { main_distinct_id: values.selectedPersonToAssignSplit }
+                          : {}
                     if (!values.currentTeamId || !values.person.id) {
                         return false
                     }

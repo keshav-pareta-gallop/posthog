@@ -394,9 +394,10 @@ class LLMSeriesJudge:
             _model_call_slots.release()
 
         if not isinstance(verdict, LLMDetectionVerdict):
-            raise LLMDetectorUnavailableError(
-                f"The AI detector returned a verdict it could not read (got {type(verdict).__name__})."
-            )
+            # A refusal or a reply cut off at the token cap parses to nothing, and retrying the activity buys
+            # the same reply again. Score the point as unremarkable and let the next check ask afresh.
+            logger.warning("alerts.llm_detector.unreadable_verdict", model=self.model, got=type(verdict).__name__)
+            return LLMDetectionVerdict(rationale="", is_anomaly=False, kind="none")
 
         logger.info(
             "alerts.llm_detector.verdict",

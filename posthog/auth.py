@@ -1915,6 +1915,13 @@ class WebhookSignatureAuthentication(ActivityCredentialMixin, authentication.Bas
         if not signing_secret:
             raise AuthenticationFailed("Webhook integration not found or disabled.")
 
+        try:
+            ts = int(timestamp)
+        except (ValueError, TypeError):
+            raise AuthenticationFailed("Invalid webhook timestamp.")
+        if abs(time.time() - ts) > self.timestamp_tolerance:
+            raise AuthenticationFailed("Webhook timestamp too old.")
+
         django_request = getattr(request, "_request", request)
         try:
             raw_body = django_request.body.decode()
@@ -1926,13 +1933,6 @@ class WebhookSignatureAuthentication(ActivityCredentialMixin, authentication.Bas
         expected = hmac_sha256_signature(signing_secret, hmac_input.encode())
         if not signatures_match(expected, signature):
             raise AuthenticationFailed("Invalid webhook signature.")
-
-        try:
-            ts = int(timestamp)
-        except (ValueError, TypeError):
-            raise AuthenticationFailed("Invalid webhook timestamp.")
-        if abs(time.time() - ts) > self.timestamp_tolerance:
-            raise AuthenticationFailed("Webhook timestamp too old.")
 
         self.record_activity_actor(None)
         # Return AnonymousUser (not None) so DRF throttles can safely access request.user.is_authenticated.

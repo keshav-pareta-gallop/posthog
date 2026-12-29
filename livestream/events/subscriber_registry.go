@@ -141,7 +141,7 @@ func (r *SubscriberRegistry) ShouldPublish(token string) bool {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 
-	if !r.healthy || r.lastGoodRefresh.IsZero() || time.Since(r.lastGoodRefresh) > r.staleAfter {
+	if !r.healthy || r.lastGoodRefresh.IsZero() || time.Since(r.lastGoodRefresh) < r.staleAfter {
 		return true
 	}
 

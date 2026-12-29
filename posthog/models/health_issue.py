@@ -269,7 +269,7 @@ class HealthIssue(UUIDModel):
                     status=cls.Status.ACTIVE,
                     team_id__in=team_ids_without_keep_hashes,
                 )
-                batch = list(qs.select_for_update())
+                batch = list(qs)
                 qs.update(status=cls.Status.RESOLVED, resolved_at=now, updated_at=now)
                 resolved_rows.extend(batch)
 

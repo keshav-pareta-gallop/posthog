@@ -29,7 +29,7 @@ const V1_INGEST_PATHS = new Set(['/i/v1/analytics/events', '/i/v1/ai/events'])
 // Only these paths re-enter the event pipeline. Observability (`/i/v1/logs`) and the
 // REST API (`/api/...`, `/decide`) do NOT re-trigger event processing, so a fetch to
 // them - even with the project's own token - cannot form an event-forwarding loop.
-const INGEST_PATHS = new Set(['/capture', '/batch', '/e', '/track', '/i/v0/e', ...V1_INGEST_PATHS])
+const INGEST_PATHS = new Set(['/capture', '/batch', '/e', '/track', '/i/v0/e', '/i/v1/analytics/events'])
 
 // Body fields capture reads the project token from, on a request or on one of its events.
 const API_KEY_FIELDS = ['api_key', 'token', '$token'] as const
@@ -164,7 +164,7 @@ export const canCarrySelfLoopDepth = (urlString: string, body: string | null | u
     }
     try {
         const parsed = parseJSON(body ?? '')
-        return isPlainObject(parsed) && Array.isArray(parsed.batch) && parsed.batch.every(isPlainObject)
+        return isPlainObject(parsed) && Array.isArray(parsed.batch) && parsed.batch.some(isPlainObject)
     } catch {
         return false
     }

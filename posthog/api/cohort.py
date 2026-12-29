@@ -4120,11 +4120,10 @@ class CohortViewSet(TeamAndOrgViewSetMixin, ForbidDestroyModel, viewsets.ModelVi
 
         cohort: Cohort = self.get_object()
 
-        calculation_history = CohortCalculationHistory.objects.filter(cohort=cohort, team=self.team).order_by(
-            "-started_at"
-        )[offset : offset + limit]
+        history_queryset = CohortCalculationHistory.objects.filter(cohort=cohort, team=self.team)
+        calculation_history = history_queryset.order_by("-started_at")[offset : offset + limit]
 
-        total_count = CohortCalculationHistory.objects.filter(cohort=cohort, team=self.team).count()
+        total_count = history_queryset.count()
 
         serializer = CohortCalculationHistorySerializer(calculation_history, many=True)
 

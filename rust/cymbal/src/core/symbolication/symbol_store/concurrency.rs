@@ -72,7 +72,7 @@ where
 
     async fn lookup(&self, team_id: i32, r: Self::Ref) -> Result<Arc<Self::Set>, Self::Err> {
         let lock = self
-            .acquire(format!("{}:{}", team_id, r.symbol_set_cache_key()))
+            .acquire(r.symbol_set_cache_key())
             .await;
         let result = self.inner.lookup(team_id, r).await;
         drop(lock);

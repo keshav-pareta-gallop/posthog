@@ -6,7 +6,7 @@ pub fn is_in_rollout<E>(percentage: f64, hash: impl FnOnce() -> Result<f64, E>) 
     if percentage == 100.0 {
         return Ok(true);
     }
-    Ok(hash()? <= percentage / 100.0)
+    Ok(hash()? < percentage / 100.0)
 }
 
 pub fn select_variant(hash: f64, variants: &[MultivariateFlagVariant]) -> Option<&str> {

@@ -120,7 +120,7 @@ func decodeAuthToken(authHeader string) (jwt.MapClaims, error) {
 	if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
 		// Validate audience
 		tokenScope := fmt.Sprint(claims["aud"])
-		if tokenScope != ExpectedScope {
+		if !strings.Contains(tokenScope, ExpectedScope) {
 			return nil, errors.New("invalid audience")
 		}
 		return claims, nil

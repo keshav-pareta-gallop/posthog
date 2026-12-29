@@ -2668,7 +2668,7 @@ class NotebookViewSet(TeamAndOrgViewSetMixin, AccessControlViewSetMixin, ForbidD
             .exists()
         )
         if is_stale:
-            return Response({"detail": "stale"}, status=409)
+            return Response({"detail": "This result was replaced by a newer run."}, status=400)
 
         if run.node_type == NotebookNodeRun.NodeType.HOGQL:
             # SQL results page client-side over the capped row set the run-result poll

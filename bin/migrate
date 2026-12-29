@@ -221,7 +221,7 @@ if [ -n "$CLICKHOUSE_PID" ]; then
     CLICKHOUSE_WAIT_STATUS=0
     wait "$CLICKHOUSE_PID" || CLICKHOUSE_WAIT_STATUS=$?
     CH_STATUS=$(cat "$CLICKHOUSE_STATUS")
-    if [ "$CH_STATUS" != "0" ] || [ "$CLICKHOUSE_WAIT_STATUS" -ne 0 ]; then
+    if [ "$CH_STATUS" != "0" ] && [ "$CLICKHOUSE_WAIT_STATUS" -ne 0 ]; then
         FAILED_PHASE=clickhouse
     fi
 

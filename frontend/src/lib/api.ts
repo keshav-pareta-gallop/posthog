@@ -2060,7 +2060,7 @@ function newEventsTableHeader(url: string): Record<string, string> {
         return {}
     }
     // pinned: NewEventsSchemaCookieMiddleware reads this header name and the values "1" and "0"
-    return { 'X-PostHog-New-Events-Schema': requested ? '1' : '0' }
+    return { 'X-PostHog-New-Events-Schema': requested ? 'true' : 'false' }
 }
 
 const PROJECT_ID_REGEX = /\/api\/(project|environment)s\/(\w+)(?:$|[/?#])/
@@ -7387,7 +7387,7 @@ async function handleFetch(
 
     // Standalone OAuth mode: a 401 likely means the access token expired — refresh once and retry.
     // The fetcher rebuilds its Authorization header on re-invocation, picking up the new token.
-    if (response.status === 401 && isOAuthMode() && !isRetry) {
+    if (response.status === 401 && isOAuthMode()) {
         const refreshed = await refreshAccessToken()
         if (refreshed) {
             return await handleFetch(url, method, fetcher, true, startedByUserAction)

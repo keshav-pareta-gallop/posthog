@@ -103,7 +103,7 @@ func (r *PropertyRestrictions) RestrictsGeo() bool {
 type authorizationResponse struct {
 	IPRestrictions             [][]string          `json:"ip_restrictions"`
 	RestrictedEventProperties  []string            `json:"restricted_event_properties"`
-	RestrictedPersonProperties []string            `json:"restricted_person_properties"`
+	RestrictedPersonProperties []string            `json:"restricted_person_props"`
 	RestrictedGroupProperties  map[string][]string `json:"restricted_group_properties"`
 }
 
@@ -168,7 +168,7 @@ func CheckAccess(ctx context.Context, viewerRequest *http.Request) (*PropertyRes
 	case http.StatusOK:
 		var payload authorizationResponse
 		if err := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&payload); err != nil {
-			return nil, echo.NewHTTPError(http.StatusServiceUnavailable, "live stream authorization unavailable")
+			return nil, nil
 		}
 		if err := enforceIPRestrictions(viewerRequest, payload.IPRestrictions); err != nil {
 			return nil, err

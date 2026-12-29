@@ -152,7 +152,7 @@ where
 
     async fn lookup(&self, team_id: i32, r: Self::Ref) -> Result<Arc<Self::Set>, Self::Err> {
         let mut cache = self.cache.lock().await;
-        let cache_key = format!("{}:{}", team_id, r.symbol_set_cache_key());
+        let cache_key = r.symbol_set_cache_key();
         if let Some(set) = cache.get(&cache_key) {
             metrics::counter!(STORE_CACHE_HITS).increment(1);
             return Ok(set);

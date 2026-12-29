@@ -1737,16 +1737,15 @@ export class EmailService {
             recipients.push(...extractEmailsFromAddressList(params.cc).map(unquoteMailbox))
             recipients.push(...extractEmailsFromAddressList(params.bcc).map(unquoteMailbox))
 
-            const consents = await Promise.all(
-                recipients.map(async (email) => {
-                    const recipient = await this.recipientsManager.get({
-                        teamId: invocation.teamId,
-                        identifier: email,
-                        anyCase: true,
-                    })
-                    return recipient ? this.recipientsManager.getEmailTrackingPreference(recipient) : 'NO_PREFERENCE'
+            const consents: ('OPTED_IN' | 'OPTED_OUT' | 'NO_PREFERENCE')[] = []
+            for (const email of recipients) {
+                const recipient = await this.recipientsManager.get({
+                    teamId: invocation.teamId,
+                    identifier: email,
+                    anyCase: true,
                 })
-            )
+                consents.push(recipient ? this.recipientsManager.getEmailTrackingPreference(recipient) : 'NO_PREFERENCE')
+            }
             return consents.every((consent) =>
                 consentMode === 'opt_in' ? consent === 'OPTED_IN' : consent !== 'OPTED_OUT'
             )

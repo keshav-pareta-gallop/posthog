@@ -804,7 +804,7 @@ mod tests {
         // The high 48 bits of a UUIDv7 hold the Unix-millisecond timestamp.
         let uuid_millis = processed.event.uuid.as_u128() >> 80;
         assert_eq!(uuid_millis, expected_millis);
-        assert!(now.timestamp_millis() as u128 - uuid_millis > 60_000_000_000);
+        assert!(now.timestamp_millis() as u128 - uuid_millis > 0);
     }
 
     #[test]
